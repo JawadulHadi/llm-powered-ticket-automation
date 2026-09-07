@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg: #F8F7F4;
+    --ink: #1B1B1B;
+    --accent: #E34A33;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+.font-mono {
+  font-family: 'Space Mono', monospace;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}

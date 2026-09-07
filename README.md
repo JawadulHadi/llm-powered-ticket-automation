@@ -1,11 +1,27 @@
-<div align="center">
+# LLM-Powered Ticket Automation (TRIA.GE)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Autonomous Support Triage & Resolution Engine combining **FastAPI**, **GPT-4 Generative Reasoning**, **Redis Event Queues**, and **UiPath Unattended Robotics**.
 
-  <h1>Built with AI Studio</h2>
+## Overview
+TRIA.GE automates tier-1 enterprise support requests by processing incoming webhooks in real-time, performing Named Entity Recognition (NER) and intent classification via GPT-4, executing automated database or API workflows, and seamlessly escalating complex cases to tier-2 human operators with complete audit trails.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Architecture
+- **Ingestion**: FastAPI asynchronous webhook handler buffering events in Redis.
+- **AI Engine**: GPT-4 model analyzing customer sentiment, extracting key entities (invoice numbers, error codes, order IDs), and routing decisions.
+- **RPA Automation**: UiPath unattended robots executing automated ERP/CRM updates and resolving routine requests in ~8 minutes.
+- **Audit Logging**: Immutable PostgreSQL sync for continuous compliance and latency tracking.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Getting Started
+1. Clone the repository.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Set up environment variables in `.env`:
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key
+   ```
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
